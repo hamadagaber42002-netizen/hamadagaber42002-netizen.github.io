@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<title>Hamada Gaber</title>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" />
+<style>
+
+html, body { margin: 0; min-height: 100%; }
+body { background: #000; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.ct-stage { position: relative; min-height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 40px 20px; box-sizing: border-box; color: #f5f2ee; background: #000; }
+.ct-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ct-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55)); pointer-events: none; }
+.ct-wrap { position: relative; width: 100%; max-width: 420px; }
+.ct-title { margin: 0; font-family: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif; font-weight: 400; font-size: 68px; line-height: 1.05; letter-spacing: .14em; text-align: center; text-shadow: 0 0 18px rgba(255,255,255,.45), 0 0 46px rgba(160,190,255,.35), 0 2px 10px rgba(0,0,0,.6); }
+.ct-sub { margin: 10px 0 28px; text-align: center; opacity: .7; font-size: 15px; }
+.ct-list { display: flex; flex-direction: column; gap: 12px; }
+.ct-item { position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 16px 18px; min-height: 44px; border-radius: 20px; color: inherit; text-decoration: none; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: ct-in .6s ease both; animation-delay: calc(var(--i) * 90ms); transition: transform .3s ease, opacity .3s ease, background .3s ease, border-color .3s ease, box-shadow .3s ease; }
+@keyframes ct-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.ct-item:hover { background: rgba(255,255,255,.15); transform: translateY(-2px); }
+.ct-mark { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 18px; background: var(--hue); color: #10142a; }
+.ct-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ct-name { font-size: 18px; font-weight: 600; }
+.ct-detail { font-size: 14px; opacity: .7; overflow-wrap: anywhere; }
+.ct-arrow { flex: none; font-size: 22px; transition: transform .3s ease; }
+.ct-ring { position: absolute; left: 40px; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--hue); opacity: 0; pointer-events: none; }
+.ct-item.is-picked { transform: scale(1.04); background: rgba(255,255,255,.2); border-color: var(--hue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--hue) 35%, transparent), 0 10px 40px color-mix(in srgb, var(--hue) 45%, transparent); animation: ct-pop .5s ease; }
+.ct-item.is-picked .ct-ring { animation: ct-ripple .9s ease-out; }
+.ct-item.is-picked .ct-mark { animation: ct-spin .6s ease; }
+.ct-item.is-picked .ct-arrow { transform: scale(1.3); color: var(--hue); }
+.ct-item.is-dim { opacity: .35; transform: scale(.96); }
+@keyframes ct-pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1.04); } }
+@keyframes ct-ripple { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(60); } }
+@keyframes ct-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.ct-foot { margin: 22px 0 0; text-align: center; font-size: 14px; opacity: .7; min-height: 24px; }
+@media (max-width: 340px) { .ct-title { font-size: 56px; } }
+@media (prefers-reduced-motion: reduce) { .ct-item { animation: none; } }
+</style>
+</head>
+<body>
+<div class="ct-stage">
+  <video class="ct-video" src="bg.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="ct-shade"></div>
+  <main class="ct-wrap">
+    <h1 class="ct-title">Hamada Gaber</h1>
+    <p class="ct-sub">Pick how you want to reach me</p>
+    <div class="ct-list" id="list"></div>
+    <p class="ct-foot" id="foot" aria-live="polite">Tap one to open it</p>
+  </main>
+</div>
+<script>
+var channels = [
+  { id: 'wa', name: 'WhatsApp', detail: '+20 106 300 5245', href: 'https://wa.me/201063005245', mark: 'W', hue: '#3ddc97' },
+  { id: 'ig', name: 'Instagram', detail: '@hamada_gaber1', href: 'https://www.instagram.com/hamada_gaber1?gwpx=MTJieXNtM2thZHV3aw==', mark: 'I', hue: '#ff7eb6' },
+  { id: 'fb', name: 'Facebook', detail: 'Hamada Gaber', href: 'https://www.facebook.com/share/1EqMzwz9fq/', mark: 'F', hue: '#6ea8ff' },
+  { id: 'em', name: 'Email', detail: 'hamadagaber42002@gmail.com', href: 'mailto:hamadagaber42002@gmail.com', mark: 'M', hue: '#ffc46b' }
+];
+var list = document.getElementById('list');
+var foot = document.getElementById('foot');
+var timer = null;
+channels.forEach(function (c, i) {
+  var a = document.createElement('a');
+  a.className = 'ct-item';
+  a.href = c.href;
+  a.target = '_blank';
+  a.rel = 'noreferrer';
+  a.style.setProperty('--hue', c.hue);
+  a.style.setProperty('--i', i);
+  a.innerHTML = '<span class="ct-ring" aria-hidden="true"></span>' +
+    '<span class="ct-mark" aria-hidden="true">' + c.mark + '</span>' +
+    '<span class="ct-text"><span class="ct-name">' + c.name + '</span><span class="ct-detail">' + c.detail + '</span></span>' +
+    '<span class="ct-arrow" aria-hidden="true">&rarr;</span>';
+  a.addEventListener('click', function () {
+    window.clearTimeout(timer);
+    var items = list.children;
+    for (var k = 0; k < items.length; k++) {
+      items[k].classList.remove('is-picked', 'is-dim');
+      items[k].classList.add(items[k] === a ? 'is-picked' : 'is-dim');
+      items[k].querySelector('.ct-arrow').textContent = items[k] === a ? '\u2713' : '\u2192';
+    }
+    foot.textContent = 'Opening ' + c.name + '...';
+    timer = window.setTimeout(function () {
+      for (var k = 0; k < items.length; k++) {
+        items[k].classList.remove('is-picked', 'is-dim');
+        items[k].querySelector('.ct-arrow').textContent = '\u2192';
+      }
+      foot.textContent = 'Tap one to open it';
+    }, 2200);
+  });
+  list.appendChild(a);
+});
+</script>
+</body>
+</html>
